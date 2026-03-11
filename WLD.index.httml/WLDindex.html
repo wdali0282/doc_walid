@@ -1,0 +1,366 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WLD</title>
+</head>
+<body>
+<style>
+.wlder{
+    vertical-align: top;
+}
+
+h4{
+    color: rgb(89, 0, 190);
+}
+
+body {
+  background-image: url("photo/blancimagee.avif"); 
+  background-size: cover;        /* L'image couvre toute la page */
+  background-position: center;   /* Centre l'image */
+  background-repeat: no-repeat;  /* Empêche la répétition */
+  
+}
+
+
+.topbar {
+
+    position: fixed;
+    background: #fff;
+    padding: 30px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+    position: relative;
+
+}
+
+
+
+
+
+.topbar nav a {
+
+    color: #9f9f9f;
+    text-decoration: none;
+    padding: 0 53px;
+    padding: auto;
+}
+
+
+
+.topbar nav a:hover {
+
+    color: #000;
+
+}
+
+.topbar .social {
+    color: #9f9f9f;
+    float: right;
+
+}
+
+
+nav a.social {
+    left: 0;
+    padding-left: 10px;
+    padding-right: 10px;
+
+}
+
+
+
+.social a {
+    padding: 0 5;
+    opacity: .5;
+}
+
+
+
+.main {
+    float: left;
+    background-color: #fff;
+    width: 80%;
+    padding-left: 5%;
+    margin-top:5%;
+    position: relative;
+    z-index: 2;
+}
+
+.baniere img {
+    width: 100%;
+    height: 100%;
+}
+
+.sidebar {
+    position: relative;
+    float: right;
+    background-color: #fbfbfb;
+    width: 20%;
+    padding: 1%;
+    height: auto;
+    z-index: 1;
+    
+}
+
+.sidebar-title {
+    font-size: 30px;
+    color: #000;
+    margin: 25 0;
+}
+
+.sidebar-title:first-child {
+    margin-top: 0;
+}
+
+.sidebar a {
+    color: #00000081;
+    text-decoration: none;
+
+}
+
+.sidebar ul {
+    margin: 0;
+    list-style: none;
+    font-size: 17px;
+    line-height: 2.3;
+}
+
+.sidebar a:hover {
+    text-decoration: underline;
+
+}
+
+.sidebar hr {
+
+    border-color: #c4c4c4;
+    margin: 49px 0;
+
+}
+
+.article {
+    overflow: hidden;
+}
+
+.article > p {
+    width: 80%;
+    float:right;
+}
+
+.article a {
+    color: inherit;
+    text-decoration: none;
+}
+
+article a:hover {
+    text-decoration: underline;
+}
+
+.article-img {
+    float: left;
+    width: 20%;
+    padding:1%;
+}
+
+
+.texte.html {
+    float: right;
+    width: 100%;
+}
+
+.article-img img {
+    width: 100%;
+    height: auto;
+}
+
+.article-date {
+    font-weight: 300;
+    color: rgba(0, 0, 0, .6);
+    margin-bottom: 5px;
+}
+
+
+.footer {
+    clear: both;
+
+}
+
+.footer a {
+    text-decoration: none;
+
+}
+
+.button {
+    display: inline-block;
+    border-radius: 4px;
+    background-color: #fff;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+    border: none;
+    color:  rgba(0, 0, 0, 0.87);
+    text-align: center;
+    padding: 20px;
+    width: 250px;
+    transition: all 0.5s;
+    cursor: pointer;
+    margin: 5px;
+  }
+  
+  .button span {
+    cursor: pointer;
+    display: inline-block;
+    position: relative;
+    transition: 0.5s;
+  }
+  
+  .button span:before {
+    content: '\0000AB';
+    color:  rgba(0, 0, 0, 0.87);
+    position: absolute;
+    opacity: 0;
+    top: 0;
+    left: 20px;
+    transition: 0.5s;
+  }
+  
+  .button:hover span {
+    padding-left: 25px;
+  }
+  
+  .button:hover span:before {
+    opacity: 1;
+    left: 0;
+  }
+
+
+
+
+
+</style>
+    <h1>DOC realiser par dali walid</h1>
+
+            
+            <td><p>cette version est uniquement pout (ubuntu 24.04)</p>                                    
+
+<h1>installer le server lamp MYSQL</h1>
+<h3>1 : mettre à jour le système</h3>
+<h4>sudo apt update && sudo apt upgrade -y</h4>
+
+<h3>2 : installer MariaDB</h3>
+<h4>sudo apt install mariadb-server -y</h4>
+
+<h3>3 : démarrer et activer le service MariaDB</h3>
+<h4>1: sudo systemctl start mariadb</h4>
+<h4>2: sudo systemctl enable mariadb</h4>
+<h4>3: sudo systemctl status mariadb</h4>
+
+<h3>4 : sécuriser MariaDB</h3>
+<h4>sudo mysql_secure_installation</h4>
+<p>Définir un mot de passe root
+Supprimer les comptes d’utilisateurs anonymes
+</p> <p>Désactiver l’accès root à distance
+Supprimer la base de données de test
+Recharger les tables d’autorisations</p>
+
+<h3>5 : créer un utilisateur et une base de données</h3>
+<h4>1: sudo mariadb -u root -p</h4>
+<h4>2: CREATE DATABASE db_example;</h4>
+<h4>3: CREATE USER 'webuser'@'localhost' IDENTIFIED BY 'met_TON_mdp';</h4>
+<h4>4: GRANT ALL PRIVILEGES ON db_example.* TO 'webuser'@'localhost';</h4>
+<h4>5: FLUSH PRIVILEGES;</h4>
+<h4>6: EXIT;</h4>
+
+<h3>6 : tester l’accès</h3>
+<h4>1: mariadb -u webuser -p db_example</h4>
+<h4>2: SHOW TABLES;</h4></td>
+
+<td class="wlder"><h1>installation du GLPI</h1>
+<h3>Mis-à-jour des packages (pas obligatoir)</h3>
+<h4>sudo apt update</h4>
+
+<h3>Installation de PHP et Apache</h3>
+<h4>sudo apt -y install php 
+php-{curl,gd,imagick,intl,apcu,memcache,
+imap,mysql,cas,ldap,tidy,pear,xmlrpc,pspell,mbstring,json,
+iconv,xml,gd,xsl,zip,bz2}</h4>
+
+<h3>Installons ensuite Apache ainsi que son module PHP</h3>
+<h4>sudo apt-get -y install apache2 libapache2-mod-php</h4>
+
+<h3>telechargement de GLPI</h3>
+<h4>sudo apt-get -y install wget
+export VER="10.0.11"
+wget https://github.com/glpi-project/glpi/releases/download/$VER/glpi-$VER.tgz</h4>
+
+<h3>Décompressons maintenant l'archive téléchargée</h3>
+<h4>tar xvf glpi-$VER.tgz</h4>
+
+<h3>Il faut ensuite déplacer le dossier glpi dans 
+un répertoire plus adapté on a utiliser /var/www/html</h3>
+<h4>sudo mv glpi /var/www/html</h4>
+
+<h3>Donnons à l'utilisateur Apache les droits de propriétaire sur le répertoire</h3>
+<h4>sudo chown -R www-data:www-data /var/www/html/glpi</h4>
+
+<h3>redémarrer le service apache2 (par precotion)</h3>
+<h4>systemctl restart apache2</h4>
+
+<h2>maintenant rendez vous sur : </h2>
+<h3>http://IP_DE_VOTRE_SERVEUR/glpi</h3>
+
+
+ 
+ 
+
+
+
+
+</td>
+            
+        </tr>
+    </table>
+
+
+       <aside class="sidebar">
+	<h2 class="sidebar-title">condition</h2>
+	<ul> 
+		<li><a href="dunk.html">MYSQL</a></li>
+		<li><a href="https://www.bing.com/ck/a?!&&p=274066bf1faf550690d65994144c8eaf5728a3c7fbd457322e414f8332f59469JmltdHM9MTc3MzE4NzIwMA&ptn=3&ver=2&hsh=4&fclid=0fa6a0b5-9249-696b-060c-b7a2932a6894&psq=installer+ubuntu+24.04&u=a1aHR0cHM6Ly91YnVudHUuY29tL2Rvd25sb2FkL2Rlc2t0b3A_dmVyc2lvbj0yNC4wNCZhcmNoaXRlY3R1cmU9YW1kNjQmbHRzPXRydWU">ubuntu 24.04</a></li>
+	</ul>
+<hr/>
+	<h4 class="sidebar-title">Auteur</h4>
+	<ul>
+		<li><a href="#">Dali Walid</a></li>
+	</ul>
+</aside>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>
